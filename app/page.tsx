@@ -4,8 +4,10 @@ import { Check, ChevronRight, CircleCheck, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { Boreumi } from "@/components/Boreumi";
 import { ProgressBar } from "@/components/ProgressBar";
+import { SurvivalReport } from "@/components/SurvivalReport";
 import { useApp } from "@/contexts/AppContext";
 import { getStage, missions, places, stageCopy } from "@/lib/data";
+import { getCurrentMission, getGuardianCopy, getJourneyStats } from "@/lib/journey";
 import { formatWon } from "@/lib/utils";
 
 const quickLinks = [
@@ -16,10 +18,10 @@ const quickLinks = [
 ];
 
 export default function Home() {
-  const { user, day, completedMissions, toggleMission, transactions } = useApp();
-  const currentMission = [...missions].reverse().find((mission) => mission.day <= day && !completedMissions.includes(mission.id))
-    ?? missions.find((mission) => mission.day >= day)
-    ?? missions[missions.length - 1];
+  const { user, day, completedMissions, toggleMission, transactions, viewedPlaceIds, favoritePlaceIds } = useApp();
+  const currentMission = getCurrentMission(missions, day, completedMissions);
+  const guardian = getGuardianCopy(user.guardianType);
+  const journeyStats = getJourneyStats(places, viewedPlaceIds, favoritePlaceIds, completedMissions, transactions);
   const stage = getStage(day);
   const spent = transactions.filter((item) => item.type === "expense").reduce((sum, item) => sum + item.amount, 0);
   const remaining = user.budget - spent;
@@ -44,6 +46,7 @@ export default function Home() {
         <article className="mission-card">
           <p className="eyebrow">🌙 오늘의 적응 미션</p>
           <div className="mission-icon">{currentMission.icon}</div>
+          {currentMission.guardianConcern && <p className="guardian-concern"><span>{guardian.subject}</span> “{currentMission.guardianConcern}”</p>}
           <h2>{currentMission.title}</h2>
           <p>{currentMission.description}<br />오늘 하나만 알아가도 충분해요.</p>
           <div className="mission-actions">
@@ -56,6 +59,12 @@ export default function Home() {
           </div>
         </article>
       </section>
+
+      {(completedMissions.length > 0 || [7,14,21,30].includes(day)) && (
+        <section className="section">
+          <SurvivalReport guardianType={user.guardianType} completedMissions={completedMissions.length} hasTrackedBudget={journeyStats.hasTrackedBudget} />
+        </section>
+      )}
 
       <div className="message-banner">
         <Boreumi day={day} size="small" />
@@ -83,7 +92,7 @@ export default function Home() {
         </div>
         <div className="card-grid">
           <article className="info-card"><span className="label">이번 달 사용</span><strong>{formatWon(spent)}</strong><small>{remaining >= 0 ? `예산 ${formatWon(remaining)} 남음` : `예산 ${formatWon(Math.abs(remaining))} 초과`}</small></article>
-          <article className="info-card"><span className="label">발견한 장소</span><strong>{places.slice(0, 3).length + 1}곳</strong><small>이번 주에 3곳을 새로 봤어요</small></article>
+          <article className="info-card"><span className="label">발견한 장소</span><strong>{viewedPlaceIds.length}곳</strong><small>조금씩 생활 반경이 생기고 있어요</small></article>
           <article className="info-card"><span className="label">완료한 미션</span><strong>{completedMissions.length}개</strong><small><CircleCheck size={12} style={{display:"inline",marginRight:3}} />첫 달 적응 진행 중</small></article>
         </div>
       </section>

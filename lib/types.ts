@@ -30,6 +30,8 @@ export interface Mission {
   icon: string;
   action: string;
   href: string;
+  guardianConcern?: string;
+  completionReply?: string;
 }
 
 export interface Transaction {
@@ -48,7 +50,17 @@ export interface UserProfile {
   needs: string[];
   budget: number;
   onboarded: boolean;
+  guardianType: FarewellGuardianType;
 }
+
+export type FarewellGuardianType =
+  | "mother"
+  | "father"
+  | "parents"
+  | "family"
+  | "guardian"
+  | "lovedOne"
+  | "none";
 
 export interface AppState {
   user: UserProfile;
@@ -56,4 +68,6 @@ export interface AppState {
   favoritePlaceIds: string[];
   viewedPlaceIds: string[];
   transactions: Transaction[];
+  lastGuardianShareAt?: string;
+  guardianShareCount: number;
 }

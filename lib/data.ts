@@ -20,17 +20,17 @@ export const places: Place[] = [
 ];
 
 export const missions: Mission[] = [
-  { id:"m1", day:1, title:"집 근처 편의점 하나 알아두기", description:"늦은 밤 필요한 것이 생겨도 당황하지 않도록 해요.", icon:"🏪", action:"편의점 보기", href:"/places?category=편의점" },
-  { id:"m2", day:2, title:"가까운 약국 저장하기", description:"갑자기 아픈 날을 위해 가까운 약국을 챙겨둬요.", icon:"💊", action:"약국 찾기", href:"/places?category=약국" },
-  { id:"m3", day:3, title:"만원 이하 혼밥 장소 찾기", description:"부담 없이 한 끼 먹을 나만의 장소를 찾아봐요.", icon:"🍚", action:"혼밥 찾기", href:"/places?filter=solo" },
-  { id:"m4", day:5, title:"장을 볼 마트 찾아보기", description:"걸어서 갈 수 있는 장보기 장소를 알아둬요.", icon:"🛒", action:"마트 보기", href:"/places?category=마트" },
-  { id:"m5", day:7, title:"첫 주 생활비 확인하기", description:"완벽한 기록보다 지금 흐름을 아는 게 먼저예요.", icon:"🧾", action:"생활비 보기", href:"/budget" },
+  { id:"m1", day:1, title:"집 근처 편의점 하나 알아두기", description:"늦은 밤 필요한 것이 생겨도 당황하지 않도록 해요.", icon:"🏪", action:"편의점 보기", href:"/places?category=편의점", guardianConcern:"밤늦게 필요한 게 생기면 어떡하려고?", completionReply:"걱정 마. 집 근처 편의점 찾았어!" },
+  { id:"m2", day:2, title:"가까운 약국 저장하기", description:"갑자기 아픈 날을 위해 가까운 약국을 챙겨둬요.", icon:"💊", action:"약국 찾기", href:"/places?category=약국", guardianConcern:"갑자기 아프면 어디로 갈지는 알아?", completionReply:"약국 위치도 알아놨어!" },
+  { id:"m3", day:3, title:"만원 이하 혼밥 장소 찾기", description:"부담 없이 한 끼 먹을 나만의 장소를 찾아봐요.", icon:"🍚", action:"혼밥 찾기", href:"/places?filter=solo", guardianConcern:"밥은 꼭 챙겨 먹어야 한다.", completionReply:"밥도 잘 챙겨 먹고 있어!" },
+  { id:"m4", day:5, title:"장을 볼 마트 찾아보기", description:"걸어서 갈 수 있는 장보기 장소를 알아둬요.", icon:"🛒", action:"마트 보기", href:"/places?category=마트", guardianConcern:"매번 배달시켜 먹지는 않을 거지?", completionReply:"이제 장도 직접 볼 수 있어." },
+  { id:"m5", day:7, title:"첫 주 생활비 확인하기", description:"완벽한 기록보다 지금 흐름을 아는 게 먼저예요.", icon:"🧾", action:"생활비 보기", href:"/budget", guardianConcern:"돈 막 쓰면 안 된다.", completionReply:"첫 주 생활비도 확인했어!" },
   { id:"m6", day:10, title:"세탁할 곳 하나 알아두기", description:"이불 빨래가 가능한 곳까지 확인해두면 든든해요.", icon:"🧺", action:"세탁소 보기", href:"/places?category=세탁소" },
-  { id:"m7", day:14, title:"자주 가고 싶은 장소 저장하기", description:"내 취향이 담긴 동네 지도를 만들기 시작해요.", icon:"💛", action:"장소 고르기", href:"/places" },
+  { id:"m7", day:14, title:"자주 가고 싶은 장소 저장하기", description:"내 취향이 담긴 동네 지도를 만들기 시작해요.", icon:"💛", action:"장소 고르기", href:"/places", guardianConcern:"동네는 이제 좀 익숙해졌니?", completionReply:"이제 내가 좋아하는 곳도 생겼어." },
   { id:"m8", day:18, title:"늦은 귀갓길 살펴보기", description:"밝고 큰길을 중심으로 참고 경로를 확인해요.", icon:"🛣️", action:"경로 보기", href:"/route" },
-  { id:"m9", day:21, title:"나만의 생활 반경 완성하기", description:"저장한 장소가 모여 나만의 동네가 되었어요.", icon:"🌙", action:"내 지도 보기", href:"/map" },
+  { id:"m9", day:21, title:"나만의 생활 반경 완성하기", description:"저장한 장소가 모여 나만의 동네가 되었어요.", icon:"🌙", action:"내 지도 보기", href:"/map", guardianConcern:"이제 혼자 사는 건 좀 익숙해졌어?", completionReply:"응. 이제 여기가 조금 내 동네 같아." },
   { id:"m10", day:25, title:"한 달 소비 흐름 돌아보기", description:"가장 많이 쓴 곳과 남은 예산을 살펴봐요.", icon:"📊", action:"분석 보기", href:"/budget/statistics" },
-  { id:"m11", day:30, title:"첫 달 돌아보기", description:"낯선 동네가 내 동네가 된 순간을 기록해요.", icon:"🌕", action:"기록 보기", href:"/share" }
+  { id:"m11", day:30, title:"첫 달 돌아보기", description:"낯선 동네가 내 동네가 된 순간을 기록해요.", icon:"🌕", action:"기록 보기", href:"/share", guardianConcern:"잘 지내고 있지?", completionReply:"응. 나 잘 독립했어!" }
 ];
 
 const today = new Date();

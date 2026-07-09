@@ -6,10 +6,12 @@ import { useRouter } from "next/navigation";
 import { PageHeader } from "@/components/PageHeader";
 import { ProgressBar } from "@/components/ProgressBar";
 import { useApp } from "@/contexts/AppContext";
+import { getGuardianCopy } from "@/lib/journey";
 
 export default function ProfilePage() {
   const router=useRouter();
   const {user,day,favoritePlaceIds,completedMissions,resetApp}=useApp();
+  const guardian = getGuardianCopy(user.guardianType);
   const reset=()=>{if(window.confirm("샘플 상태로 되돌릴까요? 저장한 내용이 초기화됩니다.")){resetApp();router.refresh();}};
   return (
     <div className="page page-narrow">
@@ -28,6 +30,7 @@ export default function ProfilePage() {
         <Link href="/map" className="setting-row"><span><Map size={18} style={{display:"inline",marginRight:11}}/>생활 반경 보기<small>살펴본 장소로 만든 샘플 지도</small></span><ChevronRight size={18}/></Link>
         <Link href="/budget" className="setting-row"><span><WalletCards size={18} style={{display:"inline",marginRight:11}}/>생활비 설정<small>이번 달 예산 {user.budget.toLocaleString("ko-KR")}원</small></span><ChevronRight size={18}/></Link>
         <Link href="/share" className="setting-row"><span><Share2 size={18} style={{display:"inline",marginRight:11}}/>나의 첫 달 공유<small>스토리와 피드 카드 만들기</small></span><ChevronRight size={18}/></Link>
+        <Link href="/share?category=guardian" className="setting-row"><span>🐇 &nbsp;{guardian.share}<small>주소와 상세 거래 없이 안부 전하기</small></span><ChevronRight size={18}/></Link>
         <Link href="/onboarding" className="setting-row"><span>⚙️ &nbsp;첫 달 설정 다시 보기<small>이사 날짜와 관심사 바꾸기</small></span><ChevronRight size={18}/></Link>
         <button className="setting-row" onClick={reset}><span><RotateCcw size={18} style={{display:"inline",marginRight:11}}/>샘플 데이터 초기화<small>처음 제공된 상태로 되돌리기</small></span><ChevronRight size={18}/></button>
       </section>

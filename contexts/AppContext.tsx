@@ -15,11 +15,13 @@ const initialState: AppState = {
     needs: ["저렴한 음식점", "혼밥 장소", "생활비 관리"],
     budget: 600000,
     onboarded: true,
+    guardianType: "parents",
   },
   completedMissions: ["m1", "m2", "m3", "m4"],
   favoritePlaceIds: ["rabbit-bowl", "moon-mart"],
   viewedPlaceIds: ["campus-meal", "daeyeon-pharmacy", "rabbit-bowl"],
   transactions: defaultTransactions,
+  guardianShareCount: 0,
 };
 
 interface AppContextValue extends AppState {
@@ -32,6 +34,7 @@ interface AppContextValue extends AppState {
   addTransaction: (transaction: Omit<Transaction, "id">) => void;
   deleteTransaction: (id: string) => void;
   resetApp: () => void;
+  recordGuardianShare: () => void;
 }
 
 const AppContext = createContext<AppContextValue | null>(null);
@@ -44,7 +47,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const saved = window.localStorage.getItem(STORAGE_KEY);
     if (saved) {
       try {
-        setState(JSON.parse(saved) as AppState);
+        const parsed = JSON.parse(saved) as Partial<AppState>;
+        setState({
+          ...initialState,
+          ...parsed,
+          user: { ...initialState.user, ...parsed.user },
+          guardianShareCount: parsed.guardianShareCount ?? 0,
+        });
       } catch {
         window.localStorage.removeItem(STORAGE_KEY);
       }
@@ -84,6 +93,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
     deleteTransaction: (id) => setState((current) => ({
       ...current,
       transactions: current.transactions.filter((transaction) => transaction.id !== id),
+    })),
+    recordGuardianShare: () => setState((current) => ({
+      ...current,
+      guardianShareCount: current.guardianShareCount + 1,
+      lastGuardianShareAt: new Date().toISOString(),
     })),
     resetApp: () => {
       setState(initialState);

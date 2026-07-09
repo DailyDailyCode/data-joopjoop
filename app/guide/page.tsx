@@ -7,9 +7,11 @@ import { PageHeader } from "@/components/PageHeader";
 import { ProgressBar } from "@/components/ProgressBar";
 import { useApp } from "@/contexts/AppContext";
 import { missions } from "@/lib/data";
+import { getGuardianCopy } from "@/lib/journey";
 
 export default function GuidePage() {
-  const { day, completedMissions, toggleMission } = useApp();
+  const { day, completedMissions, toggleMission, user } = useApp();
+  const guardian = getGuardianCopy(user.guardianType);
   return (
     <div className="page page-narrow">
       <PageHeader title="30일 적응 가이드" eyebrow="나의 첫 달 🌙" />
@@ -34,8 +36,10 @@ export default function GuidePage() {
               </button>
               <div className="guide-copy">
                 <p className="eyebrow">{locked ? `Day ${mission.day}에 열려요` : done ? "완료했어요" : "오늘 해볼까요?"}</p>
+                {!locked && mission.guardianConcern && <p className="mission-dialogue">{guardian.subject}: “{mission.guardianConcern}”</p>}
                 <h3>{mission.title}</h3>
                 <p>{mission.description}</p>
+                {done && mission.completionReply && <p className="mission-reply">보름이: “{mission.completionReply}”</p>}
               </div>
               <div className="day-badge">
                 {locked ? "잠김" : <Link href={mission.href}>{mission.action} →</Link>}
